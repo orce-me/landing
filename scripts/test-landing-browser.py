@@ -44,15 +44,8 @@ with sync_playwright() as playwright:
             page.goto(args.base_url)
             page.evaluate('document.fonts.ready')
             if width in [1240, 390]:
-                page.locator('.gallery-rail').evaluate('''(element) => {
-                    const animation = element.getAnimations()[0];
-                    animation.pause();
-                    animation.currentTime = 0;
-                }''')
                 page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
-                stage = page.locator('.gallery-stage').bounding_box()
-                screen = page.locator('.quote-gallery img').bounding_box()
-                assert screen['x'] >= stage['x'] and screen['x'] + screen['width'] <= stage['x'] + stage['width'], (theme, width, 'product screen overflows its frame', stage, screen)
+                page.evaluate('document.getAnimations().forEach((animation) => animation.finish())')
                 page.screenshot(path=str(artifacts / f'home-{theme}-{width}.png'), full_page=True)
                 page.locator('.hero').screenshot(path=str(artifacts / f'hero-{theme}-{width}.png'), style='.skip:not(:focus) { visibility: hidden; }')
                 page.locator('#recursos').screenshot(path=str(artifacts / f'features-{theme}-{width}.png'), style='.skip:not(:focus) { visibility: hidden; }')
@@ -89,17 +82,15 @@ with sync_playwright() as playwright:
     for width in [1240, 390]:
         page.set_viewport_size({'width': width, 'height': 900})
         page.goto(args.base_url)
-        page.locator('.gallery-rail').evaluate('''(element) => {
-            const animation = element.getAnimations()[0];
-            animation.pause();
-            animation.currentTime = animation.effect.getTiming().duration;
-        }''')
         page.locator('#recursos').scroll_into_view_if_needed()
         page.wait_for_function("[...document.querySelectorAll('.quote-gallery img, #recursos img')].every((img) => img.complete && img.naturalWidth > 0)", timeout=10000)
-        stage = page.locator('.gallery-stage').bounding_box()
-        screen = page.locator('.quote-gallery img').bounding_box()
-        assert screen['x'] >= stage['x'] and screen['x'] + screen['width'] <= stage['x'] + stage['width'], (width, 'product screen overflows its frame', stage, screen)
-    checks.append('showcase entrance ends with the real product screens loaded inside their frames')
+        # A desktop screen is unreadable on a phone, which shows only the client's page.
+        expect(page.locator('.gallery-stage')).to_be_visible(visible=width == 1240)
+        for frame in ['.client-phone', *(['.gallery-stage'] if width == 1240 else [])]:
+            outer = page.locator(frame).bounding_box()
+            screen = page.locator(f'{frame} img').bounding_box()
+            assert screen['x'] >= outer['x'] and screen['x'] + screen['width'] <= outer['x'] + outer['width'], (width, 'product screen overflows its frame', outer, screen)
+    checks.append('the real product screens load inside their frames')
 
     for width in [1240, 390]:
         page.set_viewport_size({'width': width, 'height': 900})
@@ -141,7 +132,7 @@ with sync_playwright() as playwright:
     page.goto(args.base_url)
     expect(page.locator('.gallery-rail')).to_have_css('animation-name', 'none')
     expect(page.locator('.quote-gallery button')).to_have_count(0)
-    expect(page.locator('.quote-gallery img')).to_be_visible()
+    expect(page.locator('.client-phone img')).to_be_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=str(artifacts / 'home-reduced-motion-390.png'), full_page=True)
     checks.append('reduced motion disables animation and shows the product screen at rest')

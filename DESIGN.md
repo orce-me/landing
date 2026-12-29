@@ -399,7 +399,7 @@ orce.me helps small Brazilian businesses (bakeries, installers, photographers, p
 The identity is **bright and friendly**: an airy white page, light type, one vivid emerald and the real product shown large. It should feel light, modern and easy, like a tool a small business owner would enjoy opening.
 
 - **Mood:** White space, near-black text, light-grey cards, and emerald only where it matters: actions, the key words of a headline and small product details.
-- **Product first:** The hero and the feature cards show real screens of the app (WebP captures in `public/screens/`, taken from the web app with sample data for a heater business): the quote inbox with its side panel, the product list, the quote items and the home dashboard. The workflow snippets reuse the same sample data (orçamento nº 14 for Rafael Souza, R$ 3.529,00).
+- **Product first:** The hero and the feature cards show real screens of the app (WebP captures in `public/screens/`, taken from the web app with sample data for a heater business): an approved quote with the client's page on a phone, the product list, the quote items and the home with the clients to call. The hero shows the same quote on both screens (orçamento nº 15 for Juliana Martins, R$ 3.577,00). The workflow snippets reuse the same sample data (orçamento nº 14 for Rafael Souza, R$ 3.529,00).
 - **Voice:** Plain, concrete and kind. Headlines say what the product does. Use at most one catch phrase, in the closing card.
 - **Language:** All copy is Brazilian Portuguese (`lang="pt-BR"`). Currency uses `Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })`.
 - **Content pages:** The calculators and the guide put reading and input first. They use a narrower column, larger body text, underlined links, and no mockups.
@@ -453,16 +453,16 @@ Each page is a single column. Content sits in a centered container, `.wrap`, wit
 - **Sections:** 112px block padding on desktop, 64px on mobile. Anchored sections have a 100px `scroll-margin-top` so the sticky header never covers their headings.
 - **Header:** 76px tall on desktop, 64px on mobile. White and sticky, with a bottom hairline once the page scrolls. Brand left, navigation centered, then the quiet login button, the primary button and the theme toggle. Below 380px the brand shrinks and the gaps tighten.
 - **Grids:**
-  - Hero: centered copy (max 760px) over the product frame, which spans the container. A soft emerald and sun wash sits behind the lower half of the hero.
+  - Hero: centered copy (max 1080px, paragraph 580px) over the product frame, which spans the container. The client's phone overlaps the lower right of the frame. A soft emerald and sun wash sits behind the lower half of the hero.
   - Workflow: a centered heading over three grey step cards with a 20px gap. One column at 1050px.
   - Assistant: a centered heading over one grey card with three short points (`0.75fr 1.25fr`) beside a real capture of the assistant. The points sit in three columns over the capture at 1050px and stack at 760px.
   - Features: a centered heading over two grey feature cards and two full-width cards (the Canvas designer and the history).
   - Pricing banner: one full-width grey card between the features and the closing band.
   - Closing: a soft emerald card inside the container.
-  - Pricing: a separate page with a two-column quotation capability and current-options panel.
+  - Pricing: a separate page with one panel in two columns, the free plan and the paid plans.
   - FAQ: a `1fr 1.25fr` grid.
   - Calculators: inputs and result side by side. The quote calculator uses `1.2fr 1fr` with a 32px gap. The small calculators use two equal columns in one bordered box.
-- **Breakpoints:** 1050px (tablet) and 760px (mobile). All content grids collapse to one column at 760px. The product frame hides the sidebar at 1050px and stacks the PDF under the editor at 760px.
+- **Breakpoints:** 1050px (tablet) and 760px (mobile). All content grids collapse to one column at 760px. At 760px the hero shows only the client's phone, because a desktop screen is unreadable there.
 - **Spacing scale:** Component spacing uses the 4px scale (`xs` to `5xl`). The layout tokens (`container`, `gutter*`, `section*`) are exact values. Do not round them.
 - **Overflow:** `main` uses `overflow-x: clip`.
 
@@ -493,10 +493,11 @@ Depth is light and clean. Grey cards sit flat on white; app windows and document
 - **Text link:** `label-lg` text with a trailing glyph (`↓` in-page, `→` next page) that slides on hover. No underline.
 - **Header:** See Layout. Navigation links turn `primary` on hover. At 760px and below the navigation and the primary button move into a menu panel (`surface-raised`, `rounded.lg`, hairline border).
 - **Hero:** Centered `display` headline with emerald accent words, a centered `lead` paragraph, the primary button, and a `label-sm` note below it. The product frame follows.
-- **Product frame:** A translucent white `rounded.xl` frame (8px padding, hairline, floating shadow) holding a real capture of the quote inbox in a `rounded.lg` hairline window. It rises in once.
+- **Product frame:** A translucent white `rounded.xl` frame (8px padding, hairline, floating shadow) holding a real capture of the approved quote in a `rounded.lg` hairline window. It rises in once.
+- **Client phone:** A capture of the page that the client opens, in a 7px ink border with a 34px radius and the floating shadow. The border is `outline` in the dark theme.
 - **Step card:** A grey `rounded.xl` card per workflow step with an emerald numbered badge, a `title-lg` title, a `body-md` text and a small white UI snippet from the same sample quote.
 - **Assistant card:** A grey `rounded.xl` card between the workflow and the features. Three `title-md` points with `body-md` text (request by text, audio or WhatsApp; change it in one sentence; review before sending) beside a real capture of the assistant screen, cut by the card edges like the feature screens, that lifts 6px on hover.
-- **Feature card:** Grey `rounded.xl` cards with copy on top and a real screen that enters from the right and is cut by the card edges (top-left radius, hairline on the top and left, raised shadow); the screen lifts 6px on hover. Two cards span the row with the screen beside the copy: the Canvas document designer, then the follow-up card with the home dashboard.
+- **Feature card:** Grey `rounded.xl` cards with copy on top and a real screen that enters from the right and is cut by the card edges (top-left radius, hairline on the top and left, raised shadow); the screen lifts 6px on hover. Two cards span the row with the screen beside the copy: the Canvas document designer, then the follow-up card with the home and its list of clients to call.
 - **Pricing banner:** A full-width grey card with a short title and an emerald text link.
 - **Closing card:** A `primary-soft` `rounded.xl` card with a sun wash, a centered `headline-lg` with emerald accent words, and the primary button.
 - **Footer:** Brand, links (plans, help, the guide and the quote calculator) and copyright in one row, with a top hairline.
@@ -505,7 +506,7 @@ Depth is light and clean. Grey cards sit flat on white; app windows and document
 - **Soft pill:** `primary-soft` with `on-primary-soft` text, `label-sm`, pill. Mockup states such as the active sidebar item.
 - **Theme toggle:** A 36px circle with a hairline border and a 17px stroke icon. Moon in light, sun in dark. The page starts light; the toggle is the only way into dark.
 - **Card:** `surface`, `rounded.xl`, 28px padding, flat.
-- **Pricing panel:** A card on the separate pricing route explains quotation capabilities and links to current app conditions. No speculative module cards or invented prices appear on any public page.
+- **Pricing panel:** A card on the separate pricing route. It lists the limits of the free plan, which are the ones in the app, and says what the paid plans add. The app shows the current prices. No speculative module cards or invented prices appear on any public page.
 - **Tag:** `surface-tint` with deep emerald (`on-primary-soft`) text, `label-sm`, pill, hairline border.
 - **Status chip:** Draft, sent, and accepted pairs only, pill, small text.
 - **FAQ:** Native `<details>` and `<summary>` with a hairline under each item. A `+` glyph in emerald rotates 45 degrees when open.

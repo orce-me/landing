@@ -6,22 +6,25 @@ const appUrl = useRuntimeConfig().public.appUrl
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy wrap">
       <h1 id="hero-title">
-        Crie orçamentos e envie <br class="desktop-break" />
-        <em>em PDF com a sua marca.</em>
+        Envie o orçamento pelo WhatsApp.<br />
+        <em>O cliente aprova no celular.</em>
       </h1>
       <p>
-        Reúna produtos e serviços do seu catálogo, ajuste os valores e gere uma
-        proposta com os dados da sua empresa.
+        Monte a proposta com os itens do seu catálogo e a marca da sua empresa.
+        Você vê quando ela foi aberta e quando foi aprovada.
       </p>
       <div class="hero-actions">
         <a class="button primary" :href="appUrl"
-          >Criar meu primeiro orçamento
+          >Criar orçamento grátis
           <span class="arrow-dot" aria-hidden="true">→</span></a
         >
         <a class="arrow-link see-how" href="#como-funciona"
           >Ver como funciona <span aria-hidden="true">↓</span></a
         >
       </div>
+      <small class="hero-note"
+        >20 orçamentos por mês no plano grátis. Sem cartão.</small
+      >
     </div>
     <div class="hero-product wrap">
       <QuoteDemo />
@@ -55,7 +58,7 @@ const appUrl = useRuntimeConfig().public.appUrl
     );
 }
 .hero-copy {
-  max-width: 860px;
+  max-width: 1080px;
   text-align: center;
   animation: fade-up 0.8s var(--ease-soft) both;
 }
@@ -81,6 +84,12 @@ h1 {
   gap: var(--spacing-lg) var(--spacing-2xl);
   margin-top: var(--spacing-3xl);
 }
+.hero-note {
+  display: block;
+  margin-top: var(--spacing-lg);
+  font-size: var(--typography-body-sm-font-size);
+  color: var(--color-on-surface-muted);
+}
 .see-how {
   font-size: var(--typography-label-lg-font-size);
   font-weight: var(--typography-label-lg-font-weight);
@@ -104,9 +113,6 @@ h1 {
   }
 }
 @media (max-width: 760px) {
-  .desktop-break {
-    display: none;
-  }
   .hero {
     padding-top: var(--spacing-3xl);
     padding-bottom: var(--spacing-section-mobile);

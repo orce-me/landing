@@ -3,7 +3,7 @@ const appUrl = useRuntimeConfig().public.appUrl
 usePageSeo({
   title: 'Planos e preços para criar orçamentos | orce.me',
   description:
-    'Conheça o foco do orce.me e consulte as opções de contratação disponíveis no aplicativo para criar seus orçamentos.',
+    'Comece grátis: 20 orçamentos por mês, envio pelo WhatsApp e aprovação do cliente pelo celular. Sem cartão.',
   path: '/planos-e-precos',
 })
 </script>
@@ -11,33 +11,39 @@ usePageSeo({
 <template>
   <section class="wrap section plans-page">
     <GuideBreadcrumbs current="Planos e preços" />
-    <h1>Planos e preços.<br /><em>Para criar seus orçamentos.</em></h1>
+    <h1>Planos e preços.<br /><em>Comece grátis.</em></h1>
     <p class="lead">
-      O orce.me reúne catálogo, clientes e propostas em PDF em um fluxo de
-      orçamento. Do primeiro item até o documento pronto para enviar ao cliente.
+      Crie, envie e receba a aprovação dos seus orçamentos sem pagar nada. Se
+      precisar de mais, mude de plano dentro do aplicativo.
     </p>
     <article class="offer">
       <div>
-        <span class="eyebrow">ORÇAMENTOS</span>
-        <h2>O que você pode fazer.</h2>
+        <h2>Grátis</h2>
+        <p class="price">R$ 0 <small>por mês, sem cartão</small></p>
         <ul>
-          <li>Reutilizar produtos, serviços e preços do catálogo.</li>
-          <li>
-            Montar propostas com dados do cliente, quantidades e descontos.
-          </li>
-          <li>Exportar um PDF com os dados da sua empresa.</li>
-          <li>Consultar o histórico dos seus orçamentos.</li>
+          <li>20 orçamentos por mês</li>
+          <li>50 itens no catálogo</li>
+          <li>Envio pelo WhatsApp e aprovação pelo celular</li>
+          <li>PDF com o logo e os dados da sua empresa</li>
+          <li>10 pedidos por mês ao assistente com IA</li>
+          <li>1 pessoa</li>
         </ul>
+        <a class="button primary" :href="appUrl"
+          >Criar orçamento grátis
+          <span class="arrow-dot" aria-hidden="true">→</span></a
+        >
       </div>
-      <div class="conditions">
-        <h2>Consulte as opções disponíveis.</h2>
+      <div>
+        <h2>Planos pagos</h2>
         <p>
-          Confira no aplicativo os planos, valores e limites vigentes antes de
-          contratar. Você escolhe com as condições atualizadas, sem depender de
-          valores estimados.
+          Orçamentos sem limite, mais itens no catálogo, mais pessoas na equipe,
+          as cores da sua marca e documentos sem o selo do orce.me.
         </p>
-        <a class="button primary" :href="appUrl">Ver opções no aplicativo</a>
-        <NuxtLink to="/ajuda">Tirar dúvidas sobre o produto</NuxtLink>
+        <p>
+          Confira no aplicativo os valores e limites de cada plano antes de
+          contratar.
+        </p>
+        <NuxtLink to="/ajuda">Tirar dúvidas</NuxtLink>
       </div>
     </article>
   </section>
@@ -72,28 +78,36 @@ h1 {
 }
 .offer h2 {
   font-size: var(--typography-title-lg-font-size);
-  margin: var(--spacing-lg) 0;
+  font-weight: var(--typography-title-lg-font-weight);
+  letter-spacing: var(--typography-title-lg-letter-spacing);
+}
+.price {
+  margin-top: var(--spacing-sm);
+  font-size: var(--typography-figure-lg-font-size);
+  font-weight: var(--typography-figure-lg-font-weight);
+  letter-spacing: var(--typography-figure-lg-letter-spacing);
+}
+.price small {
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  letter-spacing: normal;
+  color: var(--color-on-surface-muted);
 }
 .offer ul {
+  margin: var(--spacing-xl) 0 var(--spacing-2xl);
   padding-left: var(--spacing-xl);
   line-height: 2;
   font-size: var(--typography-body-lg-font-size);
 }
-.eyebrow {
-  color: var(--color-secondary);
-  font-size: var(--typography-label-md-font-size);
-  letter-spacing: 1px;
-}
-.conditions p {
-  font-size: var(--typography-body-md-font-size);
+.offer p:not(.price) {
+  margin-top: var(--spacing-lg);
+  font-size: var(--typography-body-lg-font-size);
+  line-height: var(--typography-body-lg-line-height);
   color: var(--color-on-surface-muted);
-  line-height: var(--typography-body-md-line-height);
 }
-.conditions .button {
-  margin: var(--spacing-2xl) 0;
-}
-.conditions > a:last-child {
-  display: block;
+.offer div > a:not(.button) {
+  display: inline-block;
+  margin-top: var(--spacing-2xl);
   text-decoration: underline;
   text-underline-offset: 4px;
 }

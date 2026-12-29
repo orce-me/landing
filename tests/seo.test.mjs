@@ -60,7 +60,7 @@ test('public production pages expose canonical, metadata, schema and valid route
       )
       assert.match(home, /rel="canonical" href="https:\/\/example.com\/"/)
       assert.equal((home.match(/<h1\b/g) || []).length, 1)
-      assert.match(home, /Crie orçamentos/)
+      assert.match(home, /Envie o orçamento pelo WhatsApp/)
       assert.match(home, /property="og:url" content="https:\/\/example.com\/"/)
       const schema = JSON.parse(
         home.match(
@@ -111,7 +111,7 @@ test('public production pages expose canonical, metadata, schema and valid route
         home,
         /<details|Sincronizar produtos|pacote inteiro|R\$ 20–30/,
       )
-      assert.match(home, /Tela de orçamentos do orce\.me/)
+      assert.match(home, /botões Recusar e Aprovar orçamento/)
       assert.equal((home.match(/Menos tempo orçando/g) || []).length, 1)
       // The home links the quote calculator, which links every other tool.
       assert.match(home, /href="\/calculadora-de-orcamento"/)

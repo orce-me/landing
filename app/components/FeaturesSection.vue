@@ -67,10 +67,10 @@
         </article>
         <article class="feature-card feature-wide" v-reveal>
           <div class="feature-copy">
-            <h3>Acompanhe cada proposta.</h3>
+            <h3>Saiba quem chamar hoje.</h3>
             <p>
-              Veja quanto está aguardando resposta, quais propostas vencem nos
-              próximos dias e quantas foram aceitas.
+              A tela inicial mostra quem aprovou, quem abriu e não respondeu e o
+              que vence amanhã. Um toque abre o WhatsApp com a mensagem pronta.
             </p>
           </div>
           <div class="shot" data-nosnippet>
@@ -80,7 +80,7 @@
               height="1360"
               loading="lazy"
               decoding="async"
-              alt="Início do orce.me: valor aguardando resposta, orçamentos por status, taxa de aceite, valor enviado por semana e propostas que precisam de retorno."
+              alt="Início do orce.me: quatro clientes que precisam de retorno, cada um com o botão Chamar, o valor aguardando resposta e a taxa de aceite."
             />
           </div>
         </article>

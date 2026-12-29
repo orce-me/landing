@@ -18,6 +18,33 @@
         </p>
       </details>
       <details>
+        <summary>
+          O cliente precisa criar conta para aprovar?<span>+</span>
+        </summary>
+        <p>
+          Não. Ele abre o link que você enviou, confere o orçamento no celular e
+          toca em aprovar ou recusar. O PDF fica na mesma página.
+        </p>
+      </details>
+      <details>
+        <summary>Dá para usar de graça?<span>+</span></summary>
+        <p>
+          Sim. O plano grátis tem 20 orçamentos por mês e 50 itens no catálogo,
+          e não pede cartão.
+          <NuxtLink to="/planos-e-precos">Veja o que está incluído.</NuxtLink>
+        </p>
+      </details>
+      <details>
+        <summary>
+          Quanto tempo leva para fazer o primeiro orçamento?<span>+</span>
+        </summary>
+        <p>
+          Poucos minutos. Com o CNPJ, o orce.me preenche a razão social e o
+          endereço da empresa. Depois é só escolher o cliente, colocar os itens
+          e enviar.
+        </p>
+      </details>
+      <details>
         <summary>Para quem o orce.me foi feito?<span>+</span></summary>
         <p>
           Para pequenos negócios que vendem produtos e serviços e precisam

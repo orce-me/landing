@@ -1,6 +1,6 @@
 <template>
   <section class="workflow wrap section" id="como-funciona">
-    <h2 v-reveal>Do catálogo ao PDF, <em>em três etapas.</em></h2>
+    <h2 v-reveal>Do catálogo à aprovação, <em>em três etapas.</em></h2>
     <ol class="steps">
       <li class="step" v-reveal="0">
         <span class="step-number" aria-hidden="true">1</span>
@@ -29,14 +29,15 @@
       </li>
       <li class="step" v-reveal="2">
         <span class="step-number" aria-hidden="true">3</span>
-        <h3>Envie o PDF.</h3>
+        <h3>Envie pelo WhatsApp.</h3>
         <p>
-          Exporte o PDF com a sua marca e acompanhe o status de cada proposta.
+          A mensagem sai pronta, com o link. O cliente confere no celular, abre
+          o PDF se quiser e aprova sem criar conta.
         </p>
         <div class="snippet" aria-hidden="true">
           <div>
-            <span class="file"><i></i>orcamento-0015.pdf</span
-            ><span class="chip">Enviado</span>
+            <span class="file"><i></i>Orçamento nº 14</span
+            ><span class="chip">Aprovado</span>
           </div>
         </div>
       </li>
@@ -139,8 +140,8 @@
 .chip {
   padding: 2px var(--spacing-md);
   border-radius: var(--rounded-full);
-  background: var(--color-status-sent);
-  color: var(--color-on-status-sent);
+  background: var(--color-status-accepted);
+  color: var(--color-on-status-accepted);
   font-size: var(--typography-label-sm-font-size);
   font-weight: 600;
 }
