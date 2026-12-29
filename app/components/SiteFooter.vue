@@ -60,7 +60,7 @@ footer small {
   color: var(--color-on-surface-muted);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1120px) {
   footer {
     flex-wrap: wrap;
     gap: var(--spacing-lg);
