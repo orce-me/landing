@@ -11,6 +11,8 @@ const year = new Date().getFullYear()
     ><NuxtLink to="/como-fazer-orcamento-de-servicos"
       >Guia de orçamentos</NuxtLink
     ><NuxtLink to="/calculadora-de-orcamento">Calculadora de orçamento</NuxtLink
+    ><NuxtLink to="/termos">Termos</NuxtLink
+    ><NuxtLink to="/privacidade">Privacidade</NuxtLink
     ><small>© {{ year }} orce.me</small>
   </footer>
 </template>

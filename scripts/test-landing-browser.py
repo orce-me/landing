@@ -19,6 +19,7 @@ routes = [
     '/calculadora-de-orcamento', '/calculadora-de-desconto',
     '/calculadora-de-margem', '/calculadora-de-custo-hora',
     '/calculadora-de-ponto-de-equilibrio', '/calculadora-de-preco-com-taxas',
+    '/termos', '/privacidade',
 ]
 
 with sync_playwright() as playwright:
