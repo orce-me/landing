@@ -1,0 +1,30 @@
+name: Uptime
+
+# A failed run sends an e-mail to whoever last changed the schedule. GitHub
+# turns the schedule off after 60 days without activity in this repository.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: Site, app and API answer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Request each address
+        run: |
+          failed=0
+          for url in https://www.orce.me/ https://app.orce.me/login https://api.orce.me/health; do
+            if curl --fail --silent --show-error --output /dev/null \
+              --max-time 20 --retry 3 --retry-delay 20 --retry-all-errors "$url"; then
+              echo "ok: $url"
+            else
+              echo "::error::$url does not answer"
+              failed=1
+            fi
+          done
+          exit "$failed"
