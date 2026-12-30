@@ -11,6 +11,8 @@ const year = new Date().getFullYear()
     ><NuxtLink to="/como-fazer-orcamento-de-servicos"
       >Guia de orçamentos</NuxtLink
     ><NuxtLink to="/calculadora-de-orcamento">Calculadora de orçamento</NuxtLink
+    ><NuxtLink to="/termos">Termos</NuxtLink
+    ><NuxtLink to="/privacidade">Privacidade</NuxtLink
     ><small>© {{ year }} orce.me</small>
   </footer>
 </template>
@@ -58,7 +60,7 @@ footer small {
   color: var(--color-on-surface-muted);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1120px) {
   footer {
     flex-wrap: wrap;
     gap: var(--spacing-lg);

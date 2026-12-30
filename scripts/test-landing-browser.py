@@ -19,6 +19,7 @@ routes = [
     '/calculadora-de-orcamento', '/calculadora-de-desconto',
     '/calculadora-de-margem', '/calculadora-de-custo-hora',
     '/calculadora-de-ponto-de-equilibrio', '/calculadora-de-preco-com-taxas',
+    '/termos', '/privacidade',
 ]
 
 with sync_playwright() as playwright:
@@ -33,7 +34,7 @@ with sync_playwright() as playwright:
         page = context.new_page()
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('console', lambda message: errors.append(message.text) if message.type == 'error' else None)
-        for width in [1240, 1050, 760, 390, 320]:
+        for width in [1240, 1050, 768, 760, 390, 320]:
             page.set_viewport_size({'width': width, 'height': 900})
             for route in routes:
                 response = page.goto(args.base_url + route)

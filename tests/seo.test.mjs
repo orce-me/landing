@@ -90,9 +90,14 @@ test('public production pages expose canonical, metadata, schema and valid route
       assert.match(robots, /Allow: \/\n/)
       assert.match(robots, /Sitemap: https:\/\/example.com\/sitemap.xml/)
       const sitemap = await (await fetch(`${base}/sitemap.xml`)).text()
-      assert.equal((sitemap.match(/<loc>/g) || []).length, 10)
+      assert.equal((sitemap.match(/<loc>/g) || []).length, 12)
       assert.ok(!sitemap.includes('localhost'))
-      for (const slug of ['planos-e-precos', 'ajuda']) {
+      for (const slug of [
+        'planos-e-precos',
+        'ajuda',
+        'termos',
+        'privacidade',
+      ]) {
         const response = await fetch(`${base}/${slug}`)
         assert.equal(response.status, 200)
         const page = await response.text()
@@ -237,4 +242,17 @@ test('an unconfigured origin never generates localhost canonicals or sitemap ent
       )
     },
   )
+})
+
+test('the legal pages say who answers for orce.me', async () => {
+  await withServer({}, async (base) => {
+    for (const slug of ['termos', 'privacidade']) {
+      const page = await (await fetch(`${base}/${slug}`)).text()
+      assert.doesNotMatch(
+        page,
+        /PREENCHER/,
+        `/${slug}: fill shared/utils/legal.ts before publishing`,
+      )
+    }
+  })
 })
