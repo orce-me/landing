@@ -39,9 +39,13 @@ usePageSeo({
         Para você entrar na conta e para o orçamento mostrar com quem falar.
         Base legal: contrato.
       </dd>
-      <dt>Dados da empresa: nome, CNPJ, telefone, e-mail, endereço e logo</dt>
+      <dt>
+        Dados da empresa: nome, CNPJ ou CPF, telefone, e-mail, endereço, logo e
+        chave Pix
+      </dt>
       <dd>
-        Para preencher os orçamentos e cobrar o plano. Base legal: contrato.
+        Para preencher os orçamentos, mostrar ao cliente como pagar e cobrar o
+        plano. Base legal: contrato.
       </dd>
       <dt>
         Clientes da empresa: nome, CPF ou CNPJ, telefone, e-mail, endereço e
@@ -60,6 +64,15 @@ usePageSeo({
       <dd>
         Para a empresa saber se o cliente viu e respondeu, conforme as
         instruções dela.
+      </dd>
+      <dt>
+        Assinatura de um contrato: nome, CPF, forma de pagamento escolhida, data
+        e hora, endereço IP e aparelho de quem assinou
+      </dt>
+      <dd>
+        Para a empresa provar quem assinou e o que foi assinado, conforme as
+        instruções dela. Esses dados saem no contrato assinado, que a empresa e
+        o cliente podem baixar.
       </dd>
       <dt>Pedidos ao assistente: o texto e o rascunho criado</dt>
       <dd>
@@ -102,9 +115,15 @@ usePageSeo({
         buscar os dados públicos da empresa e o endereço.
       </li>
       <li>
-        <strong>{{ legalCompany.paymentProvider }}:</strong> nome, CNPJ,
+        <strong>{{ legalCompany.paymentProvider }}:</strong> nome, CNPJ ou CPF,
         contatos e endereço da empresa e os dados do pagamento, quando você
         contrata um plano pago.
+      </li>
+      <li>
+        <strong>A sua própria IA (Claude, Codex e outras):</strong> só se você
+        conectar. Ela lê e muda o que você pedir, com as suas permissões. O que
+        acontece com os dados depois disso segue o que você combinou com quem
+        faz essa IA.
       </li>
       <li><strong>Bling:</strong> só se você conectar a sua conta.</li>
       <li>Autoridades, quando a lei obrigar.</li>

@@ -29,6 +29,11 @@ usePageSeo({
       prazos, garantias e entrega são combinados entre a sua empresa e o cliente
       dela.
     </p>
+    <p>
+      O Pix que aparece na página do orçamento usa a chave que você cadastrou. O
+      dinheiro vai direto para a sua conta. O orce.me não recebe nem confirma
+      esse pagamento.
+    </p>
 
     <h2>3. Sua conta</h2>
     <ul>
@@ -43,6 +48,10 @@ usePageSeo({
       <li>
         As pessoas que você convida para a equipe veem os dados da empresa. Você
         pode remover alguém quando quiser.
+      </li>
+      <li>
+        Se você conectar a sua própria IA, a chave dela age em seu nome. Não
+        passe essa chave a ninguém. Se ela vazar, desconecte em Conexões.
       </li>
     </ul>
 
@@ -70,19 +79,32 @@ usePageSeo({
       </li>
     </ul>
 
-    <h2>5. A aprovação do cliente</h2>
+    <h2>5. A aprovação e a assinatura do cliente</h2>
     <p>
       Quando alguém aprova um orçamento pelo link, registramos a resposta, o dia
-      e a hora. Isso mostra que a pessoa com o link aceitou a proposta. Não é
-      uma assinatura com certificado digital e não substitui um contrato ou uma
-      nota fiscal.
+      e a hora. Isso mostra que a pessoa com o link aceitou a proposta. Não
+      substitui uma nota fiscal.
+    </p>
+    <p>
+      Se o orçamento tiver um contrato, o cliente assina com o nome completo e o
+      CPF. Guardamos também o endereço IP, o aparelho e o código que identifica
+      o arquivo assinado. É uma assinatura eletrônica sem certificado digital,
+      que vale quando as duas partes aceitam assinar assim (Medida Provisória nº
+      2.200-2/2001, art. 10, § 2º). O orce.me não confere a identidade de quem
+      assina.
+    </p>
+    <p>
+      O contrato é entre a sua empresa e o cliente dela. As cláusulas que o
+      orce.me sugere são um modelo geral. Confira com um advogado se elas servem
+      para o seu trabalho.
     </p>
 
     <h2>6. O assistente com IA</h2>
     <p>
-      O assistente prepara rascunhos com o que você escreve ou fala. Ele pode
-      errar. Confira itens, quantidades e valores antes de enviar: o orçamento
-      enviado é responsabilidade da sua empresa.
+      O assistente prepara rascunhos com o que você escreve ou fala, e muda
+      clientes, produtos e preços quando você pede. Ele pode errar. Confira
+      itens, quantidades e valores antes de enviar: o orçamento enviado é
+      responsabilidade da sua empresa.
     </p>
 
     <h2>7. O que não é permitido</h2>
