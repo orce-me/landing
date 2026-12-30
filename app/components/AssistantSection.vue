@@ -7,11 +7,10 @@
       <div class="assistant-card" v-reveal>
         <ul class="assistant-points">
           <li>
-            <h3>Texto, áudio ou WhatsApp.</h3>
+            <h3>Comece por texto ou áudio.</h3>
             <p>
-              Cole a conversa, grave um áudio ou mande pelo WhatsApp. O
-              assistente busca os itens no seu catálogo, encontra o cliente e
-              monta o orçamento.
+              Cole a conversa ou grave um áudio. O assistente encontra o cliente
+              e busca os itens no seu catálogo.
             </p>
           </li>
           <li>
@@ -39,28 +38,31 @@
 </template>
 
 <style scoped>
+.section {
+  padding-block: 0;
+}
 .assistant h2 {
   text-align: center;
 }
 .assistant-card {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: start;
+  align-items: center;
   margin-top: var(--spacing-4xl);
   overflow: hidden;
   border-radius: var(--rounded-xl);
-  background: var(--color-surface);
+  background: var(--color-primary-soft);
 }
 .assistant-points {
   display: grid;
-  gap: var(--spacing-2xl);
+  gap: var(--spacing-3xl);
   margin: 0;
-  padding: var(--spacing-3xl);
+  padding: var(--spacing-5xl);
   list-style: none;
 }
 .assistant-points h3 {
   margin: 0 0 var(--spacing-xs);
-  font-size: var(--typography-title-md-font-size);
+  font-size: var(--typography-title-lg-font-size);
   font-weight: var(--typography-title-md-font-weight);
   line-height: var(--typography-title-md-line-height);
 }

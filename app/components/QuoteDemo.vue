@@ -60,13 +60,13 @@
 }
 .client-phone {
   position: absolute;
-  right: 4%;
+  right: -2%;
   bottom: 0;
-  width: 25%;
+  width: 34%;
   max-width: 290px;
   overflow: hidden;
-  border: 7px solid #16171c;
-  border-radius: 34px;
+  border: 5px solid #16171c;
+  border-radius: 14% / 7%;
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-floating);
 }

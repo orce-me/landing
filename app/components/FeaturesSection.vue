@@ -96,6 +96,9 @@
 .feature-copy {
   padding: var(--spacing-3xl);
 }
+.feature-card:has(.pix) {
+  background: var(--color-tertiary-soft);
+}
 .feature-copy h3 {
   margin: 0 0 var(--spacing-md);
   max-width: 350px;
@@ -127,7 +130,10 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
-  align-items: start;
+  align-items: center;
+}
+.feature-wide:last-child {
+  background: var(--color-primary-soft);
 }
 .feature-wide .shot {
   margin: var(--spacing-3xl) 0 0;

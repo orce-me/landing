@@ -407,14 +407,14 @@ The identity is **bright and friendly**: an airy white page, light type, one viv
 
 ## Colors
 
-White carries the page; light greys group content; emerald is the single brand color. A soft emerald wash and a soft sun wash warm the hero and the closing card. Never introduce a second saturated hue.
+White carries the page; light greys group content. The hero pairs emerald with a sun in the same yellow as the wordmark period.
 
 **Light theme**
 
 - `primary` Emerald (#12805c) with white `on-primary` (4.9:1) and hover #0d6b4c. Buttons, accent words in headlines, links that act.
-- `primary-soft` (#e8f6ef) with `on-primary-soft` (#0b5a40). Small pills, the closing card and the hero wash.
+- `primary-soft` (#e8f6ef) with `on-primary-soft` (#0b5a40). Small pills, the assistant, PDF and closing cards, and the hero backdrop.
 - `secondary` equals emerald and is used for the focus ring.
-- `tertiary` Sun (#ffc93c) is decorative only: the wordmark period. `tertiary-soft` (#fff6dc) is the warm half of the hero wash.
+- `tertiary` Sun (#ffc93c) is decorative only: the wordmark period and hero sun. `tertiary-soft` (#fff6dc) warms the Pix and closing cards.
 - `neutral` (#ffffff) is the page. `surface` (#f6f6f8) is the grey card. `surface-raised` (#ffffff) is the product window and workflow snippets. `surface-tint` (#f0f0f3) and `band` (#ebebef) are panels and mockup fills.
 - `on-surface` (#16171c) and `on-surface-muted` (#5b5d66) carry text. `outline` (#e7e7ec) is the hairline.
 - Quote-status pairs keep semantic amber, blue and green. `error` is #b3261e.
@@ -435,14 +435,14 @@ White carries the page; light greys group content; emerald is the single brand c
 
 One family, **Figtree** (variable), self-hosted through Fontsource; `app.vue` preloads it. Headlines are large and light (weight 400) with tight tracking; UI and titles use 500 to 600.
 
-- **Display:** The hero `h1` is 64px, weight 400, line height 1.08, tracking -2.2px. The accent words are the same size and weight, in `primary`.
+- **Display:** The hero `h1` scales up to 62px, weight 620, line height 1.04, tracking -0.05em. The accent words are the same size and weight, in `primary`.
 - **Headlines:** Section `h2` titles use `headline-md` (44px, 400). The closing card uses `headline-lg` (52px). Content pages use `headline-page` (46px).
 - **Accent:** `<em>` is upright and colored `primary`. Use it for the key words of a headline, once per headline.
 - **Titles:** `title-md` (18px, 500) for card and step titles, `title-lg` (21px) for feature cards, `title-xl` (24px) for content sections.
 - **Figures:** Prices and totals use `figure` (22px, 600) and `figure-lg` (40px). Use tabular numbers and keep currency on one line.
 - **Body:** `lead` (19px) for the hero paragraph and content intros, `body-lg` (17px) for supporting text, `body-md` (15px) for descriptions, `body-sm` (14px) for help text and the app window.
 - **Labels:** `label-lg` (15px, 500) for navigation, `label-md` (15px, 600) for buttons, `label-sm` (12px, 500) for notes, pills and the footer.
-- **Responsive sizes:** At 1050px and below, `display` is 52px (-1.6px) and `headline-lg` 44px. At 760px and below, `display` is 40px (-1.2px), `headline-lg` 34px, `headline-md` 32px (-0.8px), `headline-page` 34px, and the hero paragraph 17px. Below 380px, `display` is 34px.
+- **Responsive sizes:** At 1050px and below, `headline-lg` is 44px. At 760px and below, `display` is 38–52px, `headline-lg` 34px, `headline-md` 32px (-0.8px), `headline-page` 34px, and the hero paragraph 17px. At 380px and below, `display` is 34px.
 - **Product screens:** Captures are taken at 2x and saved as WebP. Each `<img>` declares `width` and `height` (so the layout never shifts) and a descriptive `alt` that names the screen and what it shows. A phone gets a capture taken on a phone (`<name>-phone.webp`, in `ProductScreen.vue`), so its text stays readable. Recapture them whenever the app UI changes; never edit a capture by hand.
 
 ## Layout
@@ -453,9 +453,9 @@ Each page is a single column. Content sits in a centered container, `.wrap`, wit
 - **Sections:** 112px block padding on desktop, 64px on mobile. Anchored sections have a 100px `scroll-margin-top` so the sticky header never covers their headings.
 - **Header:** 76px tall on desktop, 64px on mobile. White and sticky, with a bottom hairline once the page scrolls. Brand left, navigation centered, then the quiet login button, the primary button and the theme toggle. Below 380px the brand shrinks and the gaps tighten.
 - **Grids:**
-  - Hero: centered copy (max 1080px, paragraph 580px) over the product frame, which spans the container. The client's phone overlaps the lower right of the frame. A soft emerald and sun wash sits behind the lower half of the hero.
+  - Hero: copy on the left, product frame on the right. The client's phone overlaps the lower right of the frame. The columns stack at 960px.
   - Workflow: a centered heading over three grey step cards with a 20px gap. One column at 1050px.
-  - Assistant: a centered heading over one grey card with three short points beside a real capture of the assistant, in two equal columns. The points sit in three columns over the capture at 1050px and stack at 760px.
+  - Assistant: a centered heading over one soft emerald card with three short points beside a real capture of the assistant, in two equal columns. The points sit in three columns over the capture at 1050px and stack at 760px.
   - Features: a centered heading over two grey feature cards (the catalog and Pix) and two full-width cards (the home and the look of the PDF).
   - Pricing banner: one full-width grey card between the features and the closing band.
   - Closing: a soft emerald card inside the container.
@@ -473,7 +473,7 @@ Depth is light and clean. Grey cards sit flat on white; app windows and document
 - **Raised:** `0 1px 2px #16171c0a, 0 8px 24px -10px #16171c1f`. App windows inside cards.
 - **Floating:** `0 30px 80px -30px #16171c40, 0 2px 8px #16171c0d`. The hero product frame.
 - **Dark theme:** raised `0 1px 2px #00000066, 0 10px 30px -12px #000000aa`; floating `0 30px 80px -24px #000000cc`.
-- **Washes:** The hero and the closing card use soft radial washes of `primary-soft` and `tertiary-soft` only. No other gradients.
+- **Backgrounds:** Fine rings surround the sun behind the product screens. The closing card uses a soft radial wash of `tertiary-soft` over `primary-soft`.
 - **Tilt:** Nothing tilts.
 - **Dialog backdrop:** Ink at 60% (`#16171c99`) with a 5px backdrop blur.
 
@@ -492,11 +492,11 @@ Depth is light and clean. Grey cards sit flat on white; app windows and document
 - **Quiet button:** `surface` grey with `on-surface` text, `rounded.md`, 44px tall. The header login.
 - **Text link:** `label-lg` text with a trailing glyph (`↓` in-page, `→` next page) that slides on hover. No underline.
 - **Header:** See Layout. Navigation links turn `primary` on hover. At 760px and below the navigation and the primary button move into a menu panel (`surface-raised`, `rounded.lg`, hairline border).
-- **Hero:** Centered `display` headline with emerald accent words, a centered `lead` paragraph, the primary button, and a `label-sm` note below it. The product frame follows.
+- **Hero:** A `display` headline with emerald accent words, a `lead` paragraph and a primary button with the free allowance below. On mobile the button spans the full width and the secondary link is hidden.
 - **Product frame:** A translucent white `rounded.xl` frame (8px padding, hairline, floating shadow) holding a real capture of the approved quote in a `rounded.lg` hairline window. It rises in once.
-- **Client phone:** A capture of the page that the client opens, in a 7px ink border with a 34px radius and the floating shadow. The border is `outline` in the dark theme.
+- **Client phone:** A capture of the page that the client opens, in a rounded 5px ink border with the floating shadow. The border is `outline` in the dark theme.
 - **Step card:** A grey `rounded.xl` card per workflow step with an emerald numbered badge, a `title-lg` title, a `body-md` text and a small white UI snippet from the same sample quote.
-- **Assistant card:** A grey `rounded.xl` card between the workflow and the features. Three `title-md` points with `body-md` text (request by text, audio or WhatsApp; change it in one sentence; review before sending) beside a real capture of the assistant screen, cut by the card edges like the feature screens, that lifts 6px on hover.
+- **Assistant card:** A soft emerald `rounded.xl` card between the workflow and the features. Three `title-lg` points with `body-md` text (request by text or audio; change it in one sentence; review before sending) beside a real capture of the assistant screen that lifts 6px on hover.
 - **Feature card:** Grey `rounded.xl` cards with copy on top and a real screen that enters from the right and is cut by the card edges (top-left radius, hairline on the top and left, raised shadow); the screen lifts 6px on hover. The Pix card holds a phone screen instead, centered, with both sides showing. Two cards span the row with the screen beside the copy: the home and its list of clients to call, then the look of the PDF.
 - **Pricing banner:** A full-width grey card with a short title and an emerald text link.
 - **Closing card:** A `primary-soft` `rounded.xl` card with a sun wash, a centered `headline-lg` with emerald accent words, and the primary button.
