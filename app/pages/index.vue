@@ -48,6 +48,7 @@ if (origin) {
           'Cadastro de clientes',
           'Criação de orçamentos',
           'Envio pelo WhatsApp com página de aprovação para o cliente',
+          'Código Pix com o valor certo depois da aprovação',
           'Lista dos clientes que precisam de retorno',
           'Assistente com IA que monta rascunhos a partir de texto ou áudio',
           'Editor visual do documento do orçamento',

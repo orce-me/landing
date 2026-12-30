@@ -27,6 +27,22 @@
         </p>
       </details>
       <details>
+        <summary>Como recebo pelo Pix?<span>+</span></summary>
+        <p>
+          Cadastre a chave Pix da empresa uma vez. Depois de aprovar, o cliente
+          vê o código com o valor certo, copia e paga no app do banco. O
+          dinheiro vai direto para a sua conta e o orce.me não cobra taxa.
+          Confira o recebimento no seu banco.
+        </p>
+      </details>
+      <details>
+        <summary>Funciona no celular e no computador?<span>+</span></summary>
+        <p>
+          Sim, com a mesma conta e sem instalar nada. No celular, você também
+          pode colocar o orce.me na tela inicial, como um aplicativo.
+        </p>
+      </details>
+      <details>
         <summary>Dá para usar de graça?<span>+</span></summary>
         <p>
           Sim. O plano grátis tem 20 orçamentos por mês e 50 itens no catálogo,
@@ -55,8 +71,9 @@
       <details>
         <summary>Posso usar meu catálogo atual?<span>+</span></summary>
         <p>
-          Sim. Você pode cadastrar seus itens manualmente ou importar um arquivo
-          CSV, organizando produtos, serviços e preços para reutilizá-los.
+          Sim. Importe a planilha que você já tem, do Excel ou em CSV, e confira
+          os preços antes de salvar. Você também pode cadastrar os itens um a
+          um.
         </p>
       </details>
       <details>

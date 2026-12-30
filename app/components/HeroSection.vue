@@ -11,7 +11,7 @@ const appUrl = useRuntimeConfig().public.appUrl
       </h1>
       <p>
         Monte a proposta com os itens do seu catálogo e a marca da sua empresa.
-        Você vê quando ela foi aberta e quando foi aprovada.
+        Veja quando ela foi aberta e aprovada, e receba no Pix.
       </p>
       <div class="hero-actions">
         <a class="button primary" :href="appUrl"
@@ -23,7 +23,8 @@ const appUrl = useRuntimeConfig().public.appUrl
         >
       </div>
       <small class="hero-note"
-        >20 orçamentos por mês no plano grátis. Sem cartão.</small
+        >No celular e no computador. 20 orçamentos por mês grátis, sem
+        cartão.</small
       >
     </div>
     <div class="hero-product wrap">

@@ -26,16 +26,12 @@
             <p>O orçamento fica em rascunho até você conferir e enviar.</p>
           </li>
         </ul>
-        <div class="shot" data-nosnippet>
-          <img
-            src="/screens/assistant.webp"
-            width="2020"
-            height="1676"
-            loading="lazy"
-            decoding="async"
-            alt="Tela do assistente do orce.me: a cliente pede um aquecedor a gás instalado com chaminé, o assistente monta o rascunho, recebe o pedido de usar a chaminé inox do catálogo e o orçamento fica com três itens e total de R$ 3.498,00."
-          />
-        </div>
+        <ProductScreen
+          name="assistant"
+          :size="[1208, 1278]"
+          :phone-size="[780, 1360]"
+          alt="Novo orçamento no orce.me: a mensagem da cliente colada na caixa, os itens que a IA achou no catálogo e o orçamento se formando, com aquecedor, instalação, chaminé e total de R$ 3.498,00."
+        />
       </div>
       <p class="illustration-note">Tela do orce.me com dados de exemplo.</p>
     </div>
@@ -48,7 +44,7 @@
 }
 .assistant-card {
   display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
+  grid-template-columns: 1fr 1fr;
   align-items: start;
   margin-top: var(--spacing-4xl);
   overflow: hidden;
@@ -73,22 +69,8 @@
   line-height: var(--typography-body-md-line-height);
   color: var(--color-on-surface-muted);
 }
-/* The same cut screen as the feature cards: it enters from the right. */
 .shot {
   margin-top: var(--spacing-3xl);
-  overflow: hidden;
-  border: 1px solid var(--color-outline);
-  border-right: 0;
-  border-bottom: 0;
-  border-top-left-radius: var(--rounded-lg);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-raised);
-  transition: transform 0.4s var(--ease-soft);
-}
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 .assistant-card:hover .shot {
   transform: translateY(-6px);

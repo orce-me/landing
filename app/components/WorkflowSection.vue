@@ -31,8 +31,8 @@
         <span class="step-number" aria-hidden="true">3</span>
         <h3>Envie pelo WhatsApp.</h3>
         <p>
-          A mensagem sai pronta, com o link. O cliente confere no celular, abre
-          o PDF se quiser e aprova sem criar conta.
+          A mensagem sai pronta, com o link. O cliente confere no celular,
+          aprova sem criar conta e já pode pagar no Pix.
         </p>
         <div class="snippet" aria-hidden="true">
           <div>

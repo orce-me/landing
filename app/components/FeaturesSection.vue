@@ -3,7 +3,7 @@
     <div class="wrap section">
       <div class="feature-heading" v-reveal>
         <h2 id="features-title">
-          Do item cadastrado<br /><em>ao documento final.</em>
+          Do item cadastrado<br /><em>ao Pix na sua conta.</em>
         </h2>
       </div>
       <div class="feature-grid">
@@ -11,59 +11,31 @@
           <div class="feature-copy">
             <h3>Reutilize itens do catálogo.</h3>
             <p>
-              Guarde descrições e preços de produtos e serviços. Importe uma
-              planilha CSV ou adicione cada item.
+              Guarde descrições, fotos e preços. Importe a planilha que você já
+              tem, do Excel ou em CSV.
             </p>
           </div>
-          <div class="shot" data-nosnippet>
-            <img
-              src="/screens/catalog.webp"
-              width="2020"
-              height="880"
-              loading="lazy"
-              decoding="async"
-              alt="Tela de produtos do orce.me: aquecedores, materiais e serviços de instalação com tipo, variações e preço."
-            />
-          </div>
+          <ProductScreen
+            name="catalog"
+            :size="[1304, 940]"
+            :phone-size="[780, 1120]"
+            alt="Lista de produtos do orce.me: aquecedores, bomba, chaminé e instalação, cada um com o seu preço."
+          />
         </article>
         <article class="feature-card" v-reveal="1">
           <div class="feature-copy">
-            <h3>Cliente, itens e total juntos.</h3>
+            <h3>Receba no Pix, direto na sua conta.</h3>
             <p>
-              Ajuste quantidades e descontos, confira o total e exporte um PDF
-              com os dados da sua empresa.
+              Depois de aprovar, o cliente copia o código com o valor certo e
+              paga no app do banco. O orce.me não cobra taxa.
             </p>
           </div>
-          <div class="shot" data-nosnippet>
-            <img
-              src="/screens/proposal.webp"
-              width="1932"
-              height="942"
-              loading="lazy"
-              decoding="async"
-              alt="Itens de um orçamento no orce.me: aquecedor, tubo e instalação com quantidade, unidade, preço e total de R$ 3.529,00."
-            />
-          </div>
-        </article>
-        <article class="feature-card feature-wide" v-reveal>
-          <div class="feature-copy">
-            <h3>Monte o PDF do seu jeito.</h3>
-            <p>
-              No Canvas, escolha o estilo, o cabeçalho e as cores, ou use as
-              cores do seu logo. Arraste textos e formas pela folha. A prévia
-              sai igual ao PDF.
-            </p>
-          </div>
-          <div class="shot" data-nosnippet>
-            <img
-              src="/screens/canvas.webp"
-              width="2394"
-              height="1394"
-              loading="lazy"
-              decoding="async"
-              alt="Canvas do orce.me: painel de design com estilo Moderno, cabeçalho Dividido e cor principal verde, ao lado da folha do orçamento com coletor solar, tubo de cobre e instalação."
-            />
-          </div>
+          <ProductScreen
+            class="pix"
+            name="pix"
+            :size="[780, 980]"
+            alt="Página que o cliente vê depois de aprovar: o aviso de orçamento aprovado, R$ 3.398,15 à vista com 5% de desconto e o botão Copiar código Pix."
+          />
         </article>
         <article class="feature-card feature-wide" v-reveal>
           <div class="feature-copy">
@@ -73,16 +45,28 @@
               que vence amanhã. Um toque abre o WhatsApp com a mensagem pronta.
             </p>
           </div>
-          <div class="shot" data-nosnippet>
-            <img
-              src="/screens/home.webp"
-              width="2020"
-              height="1360"
-              loading="lazy"
-              decoding="async"
-              alt="Início do orce.me: quatro clientes que precisam de retorno, cada um com o botão Chamar, o valor aguardando resposta e a taxa de aceite."
-            />
+          <ProductScreen
+            name="home"
+            :size="[1764, 1240]"
+            :phone-size="[780, 1400]"
+            alt="Tela inicial do orce.me: R$ 36.506,00 aguardando resposta, R$ 25.514,00 aprovados em dezembro e quatro clientes que precisam de retorno, cada um com o botão de chamar no WhatsApp."
+          />
+        </article>
+        <article class="feature-card feature-wide" v-reveal>
+          <div class="feature-copy">
+            <h3>Monte o PDF do seu jeito.</h3>
+            <p>
+              Escolha o modelo e a cor, ou peça a mudança em uma frase. No
+              Canvas, arraste textos e formas pela folha. A prévia sai igual ao
+              PDF.
+            </p>
           </div>
+          <ProductScreen
+            name="visual"
+            :size="[1804, 1280]"
+            :phone-size="[780, 1480]"
+            alt="Visual do orçamento no orce.me: a caixa O que muda no visual?, o logo, sete cores e três modelos, ao lado da folha do orçamento com o logo da Sol & Água Aquecedores."
+          />
         </article>
       </div>
       <p class="illustration-note">Telas do orce.me com dados de exemplo.</p>
@@ -125,23 +109,16 @@
   line-height: var(--typography-body-md-line-height);
   color: var(--color-on-surface-muted);
 }
-/* A real screen that enters from the right and is cut by the card edges. */
 .shot {
   margin: auto 0 0 var(--spacing-3xl);
-  overflow: hidden;
-  border: 1px solid var(--color-outline);
-  border-right: 0;
-  border-bottom: 0;
-  border-top-left-radius: var(--rounded-lg);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-raised);
-  transition: transform 0.4s var(--ease-soft);
 }
-.shot img {
-  display: block;
-  width: 150%;
-  max-width: none;
-  height: auto;
+/* A phone screen, so both of its sides show. */
+.shot.pix {
+  align-self: center;
+  width: min(330px, 100% - 2 * var(--spacing-2xl));
+  margin: auto 0 0;
+  border-right: 1px solid var(--color-outline);
+  border-top-right-radius: var(--rounded-lg);
 }
 .feature-card:hover .shot {
   transform: translateY(-6px);
@@ -155,9 +132,6 @@
 .feature-wide .shot {
   margin: var(--spacing-3xl) 0 0;
   max-height: 420px;
-}
-.feature-wide .shot img {
-  width: 100%;
 }
 .illustration-note {
   text-align: right;
@@ -178,11 +152,7 @@
   }
   .feature-wide .shot {
     margin: 0 0 0 var(--spacing-2xl);
-    max-height: 300px;
-  }
-  .shot img,
-  .feature-wide .shot img {
-    width: 180%;
+    max-height: 440px;
   }
 }
 </style>

@@ -24,6 +24,7 @@ usePageSeo({
           <li>20 orçamentos por mês</li>
           <li>50 itens no catálogo</li>
           <li>Envio pelo WhatsApp e aprovação pelo celular</li>
+          <li>Código Pix para o cliente pagar, sem taxa do orce.me</li>
           <li>PDF com o logo e os dados da sua empresa</li>
           <li>10 pedidos por mês ao assistente com IA</li>
           <li>1 pessoa</li>
