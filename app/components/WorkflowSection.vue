@@ -1,6 +1,6 @@
 <template>
   <section class="workflow wrap section" id="como-funciona">
-    <h2 v-reveal>Do catálogo ao PDF, <em>em três etapas.</em></h2>
+    <h2 v-reveal>Do catálogo à aprovação, <em>em três etapas.</em></h2>
     <ol class="steps">
       <li class="step" v-reveal="0">
         <span class="step-number" aria-hidden="true">1</span>
@@ -10,9 +10,9 @@
           preços prontos para usar de novo.
         </p>
         <div class="snippet" aria-hidden="true">
-          <div><span>Aquecedor a gás 20 L/min</span><b>R$ 2.890,00</b></div>
-          <div><span>Tubo PPR 25 mm</span><b>R$ 18,90</b></div>
-          <div><span>Instalação de aquecedor</span><b>R$ 450,00</b></div>
+          <div><span>Mesa de jantar</span><b>R$ 1.899,00</b></div>
+          <div><span>Cadeira</span><b>R$ 395,00</b></div>
+          <div><span>Entrega</span><b>R$ 98,00</b></div>
         </div>
       </li>
       <li class="step" v-reveal="1">
@@ -23,20 +23,22 @@
           Confira cada detalhe antes de enviar.
         </p>
         <div class="snippet" aria-hidden="true">
-          <div><span>Rafael Souza</span><small>3 itens</small></div>
-          <div class="snippet-total"><span>Total</span><b>R$ 3.529,00</b></div>
+          <div><span>Juliana Martins</span><small>3 itens</small></div>
+          <div><span>1 mesa, 4 cadeiras e entrega</span></div>
+          <div class="snippet-total"><span>Total</span><b>R$ 3.577,00</b></div>
         </div>
       </li>
       <li class="step" v-reveal="2">
         <span class="step-number" aria-hidden="true">3</span>
-        <h3>Envie o PDF.</h3>
+        <h3>Envie pelo WhatsApp.</h3>
         <p>
-          Exporte o PDF com a sua marca e acompanhe o status de cada proposta.
+          A mensagem sai pronta, com o link. O cliente confere no celular,
+          aprova sem criar conta e já pode pagar no Pix.
         </p>
         <div class="snippet" aria-hidden="true">
           <div>
-            <span class="file"><i></i>orcamento-0015.pdf</span
-            ><span class="chip">Enviado</span>
+            <span class="file"><i></i>Orçamento nº 15</span
+            ><span class="chip">Aprovado</span>
           </div>
         </div>
       </li>
@@ -139,8 +141,8 @@
 .chip {
   padding: 2px var(--spacing-md);
   border-radius: var(--rounded-full);
-  background: var(--color-status-sent);
-  color: var(--color-on-status-sent);
+  background: var(--color-status-accepted);
+  color: var(--color-on-status-accepted);
   font-size: var(--typography-label-sm-font-size);
   font-weight: 600;
 }

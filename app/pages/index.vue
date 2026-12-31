@@ -2,7 +2,7 @@
 const { origin, canonical } = usePageSeo({
   title: 'Sistema de orçamentos para pequenos negócios | orce.me',
   description:
-    'Crie orçamentos de produtos e serviços com seu catálogo, dados do cliente e PDF com sua marca. Conheça o orce.me para pequenos negócios.',
+    'Crie orçamentos com a marca da sua empresa e envie pelo WhatsApp. O cliente aprova no celular, sem criar conta. Comece grátis, sem cartão.',
   path: '/',
 })
 if (origin) {
@@ -42,11 +42,14 @@ if (origin) {
         operatingSystem: 'Web',
         inLanguage: 'pt-BR',
         description:
-          'Sistema para criar orçamentos de produtos e serviços, organizar catálogo e clientes e exportar propostas em PDF.',
+          'Sistema para criar orçamentos de produtos e serviços, enviar pelo WhatsApp e receber a aprovação do cliente pelo celular.',
         featureList: [
           'Catálogo de produtos e serviços',
           'Cadastro de clientes',
           'Criação de orçamentos',
+          'Envio pelo WhatsApp com página de aprovação para o cliente',
+          'Código Pix com o valor certo depois da aprovação',
+          'Lista dos clientes que precisam de retorno',
           'Assistente com IA que monta rascunhos a partir de texto ou áudio',
           'Editor visual do documento do orçamento',
           'Exportação em PDF',
@@ -75,9 +78,9 @@ if (origin) {
     <FeaturesSection />
     <div class="wrap">
       <div class="plan-banner" v-reveal>
-        <p>Planos e preços.</p>
+        <p>Comece grátis, sem cartão.</p>
         <NuxtLink class="arrow-link" to="/planos-e-precos"
-          >Ver as condições <span aria-hidden="true">→</span></NuxtLink
+          >Ver planos e preços <span aria-hidden="true">→</span></NuxtLink
         >
       </div>
     </div>
