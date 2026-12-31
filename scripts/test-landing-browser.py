@@ -94,6 +94,17 @@ with sync_playwright() as playwright:
 
     for width in [1240, 390]:
         page.set_viewport_size({'width': width, 'height': 900})
+        page.goto(args.base_url)
+        draft = page.locator('#assistente .shot')
+        draft.scroll_into_view_if_needed()
+        expect(draft).not_to_have_css('clip-path', 'none')
+        draft.locator('img').evaluate('img => img.decode()')
+        expect(draft).to_have_css('clip-path', 'none')
+        expect(page.get_by_text('Rascunho pronto para revisar.')).to_have_css('opacity', '1')
+    checks.append('the assistant reveals the draft and leaves it visible for review')
+
+    for width in [1240, 390]:
+        page.set_viewport_size({'width': width, 'height': 900})
         for destination in ['como-funciona', 'recursos']:
             page.goto(args.base_url + '/ajuda')
             if width == 390:
@@ -133,6 +144,10 @@ with sync_playwright() as playwright:
     expect(page.locator('.gallery-rail')).to_have_css('animation-name', 'none')
     expect(page.locator('.quote-gallery button')).to_have_count(0)
     expect(page.locator('.client-phone img')).to_be_visible()
+    page.locator('#assistente').scroll_into_view_if_needed()
+    expect(page.locator('#assistente .shot')).to_have_css('animation-name', 'none')
+    expect(page.locator('#assistente .shot')).to_have_css('clip-path', 'none')
+    expect(page.get_by_text('Rascunho pronto para revisar.')).to_have_css('opacity', '1')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=str(artifacts / 'home-reduced-motion-390.png'), full_page=True)
     checks.append('reduced motion disables animation and shows the product screen at rest')

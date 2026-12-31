@@ -17,9 +17,9 @@
           </div>
           <ProductScreen
             name="catalog"
-            :size="[1304, 940]"
-            :phone-size="[780, 1120]"
-            alt="Lista de produtos do orce.me: aquecedores, bomba, chaminé e instalação, cada um com o seu preço."
+            :size="[1304, 1056]"
+            :phone-size="[780, 1200]"
+            alt="Catálogo no orce.me com preços de móveis e serviços, como entrega e montagem."
           />
         </article>
         <article class="feature-card" v-reveal="1">
@@ -65,7 +65,7 @@
             name="visual"
             :size="[1804, 1280]"
             :phone-size="[780, 1480]"
-            alt="Visual do orçamento no orce.me: a caixa O que muda no visual?, o logo, sete cores e três modelos, ao lado da folha do orçamento com o logo da Sol & Água Aquecedores."
+            alt="Ajustes de logo, cor e modelo com a prévia do orçamento da Casa Clara para Juliana Martins."
           />
         </article>
       </div>

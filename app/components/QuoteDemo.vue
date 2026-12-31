@@ -19,7 +19,7 @@
         height="1688"
         fetchpriority="high"
         decoding="async"
-        alt="O mesmo orçamento no celular da cliente: logo da Sol & Água Aquecedores, itens, total de R$ 3.577,00 e os botões Recusar e Aprovar orçamento."
+        alt="Orçamento da Casa Clara no celular da cliente: uma mesa, quatro cadeiras e entrega por R$ 3.577,00, com os botões Recusar e Aprovar orçamento."
       />
     </div>
   </figure>

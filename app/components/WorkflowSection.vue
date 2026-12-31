@@ -10,9 +10,9 @@
           preços prontos para usar de novo.
         </p>
         <div class="snippet" aria-hidden="true">
-          <div><span>Aquecedor a gás 20 L/min</span><b>R$ 2.890,00</b></div>
-          <div><span>Tubo PPR 25 mm</span><b>R$ 18,90</b></div>
-          <div><span>Instalação de aquecedor</span><b>R$ 450,00</b></div>
+          <div><span>Mesa de jantar</span><b>R$ 1.899,00</b></div>
+          <div><span>Cadeira</span><b>R$ 395,00</b></div>
+          <div><span>Entrega</span><b>R$ 98,00</b></div>
         </div>
       </li>
       <li class="step" v-reveal="1">
@@ -23,8 +23,9 @@
           Confira cada detalhe antes de enviar.
         </p>
         <div class="snippet" aria-hidden="true">
-          <div><span>Rafael Souza</span><small>3 itens</small></div>
-          <div class="snippet-total"><span>Total</span><b>R$ 3.529,00</b></div>
+          <div><span>Juliana Martins</span><small>3 itens</small></div>
+          <div><span>1 mesa, 4 cadeiras e entrega</span></div>
+          <div class="snippet-total"><span>Total</span><b>R$ 3.577,00</b></div>
         </div>
       </li>
       <li class="step" v-reveal="2">
@@ -36,7 +37,7 @@
         </p>
         <div class="snippet" aria-hidden="true">
           <div>
-            <span class="file"><i></i>Orçamento nº 14</span
+            <span class="file"><i></i>Orçamento nº 15</span
             ><span class="chip">Aprovado</span>
           </div>
         </div>
